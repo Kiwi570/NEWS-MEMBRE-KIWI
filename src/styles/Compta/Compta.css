@@ -1,0 +1,586 @@
+/* ============================================
+   COMPTA STYLES
+============================================ */
+.compta {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  padding-top: var(--global-header-height);
+}
+
+/* SUBHEADER */
+.compta__subheader {
+  position: fixed;
+  top: var(--global-header-height);
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: var(--sub-header-height);
+  padding: 0 24px;
+  background: rgba(13, 21, 37, 0.95);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.compta__subheader-left,
+.compta__subheader-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.compta__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.compta__title span:first-child {
+  font-size: 22px;
+}
+
+.compta__period-selector {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.compta__period-btn {
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.compta__period-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.compta__period-btn.active {
+  background: rgba(102, 217, 239, 0.15);
+  color: var(--primary);
+}
+
+/* MAIN */
+.compta__main {
+  padding: calc(var(--sub-header-height) + 24px) 24px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* DASHBOARD GRID */
+.compta__dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* PROFIT TREE */
+.compta__profit-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.profit-tree {
+  text-align: center;
+}
+
+.profit-tree__visual {
+  margin-bottom: 24px;
+}
+
+.profit-tree__emoji {
+  display: inline-block;
+  filter: drop-shadow(0 10px 30px rgba(154, 205, 50, 0.3));
+}
+
+.profit-tree__ground {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.profit-tree__ground span {
+  font-size: 20px;
+  transition: opacity 0.3s;
+}
+
+.profit-tree__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.profit-tree__label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.profit-tree__value {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.profit-tree__value.positive { color: #9ACD32; }
+.profit-tree__value.negative { color: #FF6B6B; }
+
+.profit-tree__objective {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 16px;
+}
+
+.profit-tree__progress {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.profit-tree__progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #9ACD32 100%);
+  border-radius: 4px;
+}
+
+.profit-tree__objective span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* KPIs */
+.compta__kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compta__kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+
+.compta__kpi-card:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.compta__kpi-card--income { border-left: 4px solid #9ACD32; }
+.compta__kpi-card--expense { border-left: 4px solid #FF6B6B; }
+
+.compta__kpi-icon {
+  font-size: 32px;
+}
+
+.compta__kpi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.compta__kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.compta__kpi-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* TRANSACTIONS */
+.compta__transactions {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.compta__transactions-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.compta__transactions-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.compta__transactions-list {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compta__transaction {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.compta__transaction:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.compta__transaction-icon {
+  font-size: 24px;
+}
+
+.compta__transaction-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.compta__transaction-desc {
+  font-weight: 500;
+  color: var(--white);
+}
+
+.compta__transaction-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.compta__transaction-amount {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.compta__transaction-amount--income { color: #9ACD32; }
+.compta__transaction-amount--expense { color: #FF6B6B; }
+
+.compta__transaction-delete {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.compta__transaction:hover .compta__transaction-delete {
+  opacity: 0.6;
+}
+
+.compta__transaction-delete:hover {
+  opacity: 1;
+}
+
+/* TRANSACTION MODAL */
+.transaction-type-toggle {
+  display: flex;
+  gap: 12px;
+}
+
+.transaction-type-btn {
+  flex: 1;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.transaction-type-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.transaction-type-btn.active.income {
+  background: rgba(154, 205, 50, 0.15);
+  border-color: #9ACD32;
+  color: #9ACD32;
+}
+
+.transaction-type-btn.active.expense {
+  background: rgba(255, 107, 107, 0.15);
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
+
+/* INVOICES */
+.compta__invoices-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.compta__invoice-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.compta__invoices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.compta__invoice-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.compta__invoice-card:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.compta__invoice-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.compta__invoice-type {
+  font-size: 20px;
+}
+
+.compta__invoice-number {
+  flex: 1;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.compta__invoice-client {
+  font-weight: 600;
+  color: var(--white);
+}
+
+.compta__invoice-company {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16px;
+}
+
+.compta__invoice-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.compta__invoice-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.compta__invoice-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.compta__invoice-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* INVOICE MODAL */
+.invoice-items {
+  margin-bottom: 20px;
+}
+
+.invoice-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.invoice-item-row .form-input:first-child {
+  flex: 1;
+}
+
+.invoice-item-total {
+  min-width: 100px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.invoice-totals {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.invoice-totals-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.invoice-totals-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.invoice-total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+  color: var(--white) !important;
+}
+
+/* INVOICE DETAIL */
+.invoice-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.invoice-detail__status {
+  text-align: center;
+}
+
+.invoice-detail__section {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+}
+
+.invoice-detail__section h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.invoice-detail__section p {
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.invoice-detail__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-detail__table th,
+.invoice-detail__table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.invoice-detail__table th {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.invoice-detail__totals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.invoice-detail__totals > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.invoice-detail__total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 18px !important;
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+
+.invoice-detail__actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .compta__dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .compta__subheader {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  
+  .compta__main {
+    padding: calc(var(--sub-header-height) + 60px) 16px 16px;
+  }
+  
+  .compta__period-selector {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .compta__invoices-stats {
+    flex-wrap: wrap;
+  }
+}
